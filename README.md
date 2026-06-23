@@ -8,7 +8,7 @@ and Claude Code organizes everything — notes, meeting logs, tasks, and daily d
 | File | What it does |
 |---|---|
 | `setup-vault.sh` | Creates the vault folder structure and all templates |
-| `obsidian-notes/SKILL.md` | Claude Code skill — drop into your skills directory |
+| `SKILL.md` | Claude Code skill — drop into your skills directory |
 | `task-reminder.sh` | Cron script that posts your daily task digest to Slack |
 
 ## Quick Start
@@ -40,7 +40,8 @@ chmod +x setup-vault.sh
 
 ```bash
 # Adjust the path to wherever your Claude Code skills live
-cp -r obsidian-notes/ ~/.claude/skills/obsidian-notes/
+mkdir -p ~/.claude/skills/obsidian-notes
+cp SKILL.md ~/.claude/skills/obsidian-notes/SKILL.md
 ```
 
 Make sure your Claude Code config includes the skills directory. The skill
@@ -74,9 +75,14 @@ crontab -e
 ├── Projects/           ← Folder per project
 ├── Meetings/           ← Meeting notes by date
 ├── Decisions/          ← Important decisions with rationale
+├── Runbooks/           ← Technical reference, queries, snippets
 ├── Tasks/
 │   ├── open.md         ← All active tasks, grouped by due date
 │   └── done.md         ← Completed tasks archive
+├── Prompts/            ← Reusable prompt templates for common workflows
+├── Personal/           ← Non-work notes (insurance, family, etc.)
+│   └── Recipes/        ← Food recipes
+├── Private/            ← Sensitive notes (salaries, passwords) — not synced
 └── Templates/          ← Note templates (used by Obsidian + Claude Code)
 ```
 
@@ -112,6 +118,7 @@ Other commands:
 > we decided to go with Envoy         # creates a decision record
 > done with the migration plan        # completes a task
 > what do we know about X             # searches the vault
+> use the X prompt                    # runs a saved prompt from Prompts/
 ```
 
 ### At 08:30 (automatic)
@@ -119,11 +126,30 @@ Other commands:
 The cron job posts your overdue + today's tasks to Slack so you see them
 when you start your day.
 
-## Tags
+## Tasks & Tags
+
+Tasks use the **Obsidian Tasks / Remindian** emoji format so they two-way sync
+with Things 3:
+
+```markdown
+- [ ] Write the Envoy migration plan 📅 2026-06-27 #sre
+  - Source: [[2026-06-23]]
+```
+
+| Field | Emoji | Example |
+|---|---|---|
+| Due date | 📅 | `📅 2026-06-27` |
+| Completion | ✅ | `✅ 2026-06-23` |
+| High priority | ⏫ | `⏫` |
+| Recurrence | 🔁 | `🔁 every week` |
+
+> **One tag per task only** — the Things 3 sync crashes on multiple tags. Use a
+> descriptive tag (`#sre`, `#aws`, `#cost-savings`), not `#actionitem`.
+
+Note tags (used in the body of notes, not on tasks):
 
 | Tag | Meaning |
 |---|---|
-| `#actionitem` | Extracted task (also appears in Tasks/open.md) |
 | `#decision` | A decision was made |
 | `#blocker` | Something is blocked |
 | `#followup` | Needs follow-up but not a hard task |

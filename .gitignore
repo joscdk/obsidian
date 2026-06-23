@@ -1,0 +1,8 @@
+# Editor swap / backup files
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local task-reminder secrets (webhook lives in ~/.config, but just in case)
+webhook

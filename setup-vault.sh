@@ -12,7 +12,7 @@ echo ""
 
 # ── Folder structure ──────────────────────────────────────────────
 
-mkdir -p "$VAULT"/{Inbox,Daily,People,Projects,Meetings,Decisions,Tasks,Templates}
+mkdir -p "$VAULT"/{Inbox,Daily,People,Projects,Meetings,Decisions,Runbooks,Tasks,Prompts,Personal/Recipes,Private,Templates}
 
 # ── Templates ─────────────────────────────────────────────────────
 
@@ -120,6 +120,67 @@ tags: []
 
 TEMPLATE
 
+cat >"$VAULT/Templates/runbook.md" <<'TEMPLATE'
+---
+date: {{date}}
+type: runbook
+tags: []
+---
+
+# {{title}}
+
+## When to use
+
+
+## Steps
+
+
+## Snippets / Queries
+
+TEMPLATE
+
+cat >"$VAULT/Templates/recipe.md" <<'TEMPLATE'
+---
+date: {{date}}
+type: recipe
+tags: []
+---
+
+# {{title}}
+
+**Servings:**
+**Time:**
+
+## Ingredients
+
+
+## Steps
+
+TEMPLATE
+
+cat >"$VAULT/Templates/prompt.md" <<'TEMPLATE'
+---
+date: {{date}}
+type: prompt
+tags: []
+---
+
+# {{title}}
+
+**Description:** One-line summary
+**Uses skills:** comma-separated list
+
+## Default Parameters
+<!-- Key-value pairs, overridable at invocation -->
+
+## Instructions
+<!-- Step-by-step workflow -->
+
+## Output
+<!-- Where results go -->
+
+TEMPLATE
+
 # ── Tasks seed files ─────────────────────────────────────────────
 
 cat >"$VAULT/Tasks/open.md" <<TASKS
@@ -199,10 +260,12 @@ CONFIG
 # ── Done ─────────────────────────────────────────────────────────
 
 echo "✓ Created folder structure"
-echo "  Inbox/  Daily/  People/  Projects/  Meetings/  Decisions/  Tasks/"
+echo "  Inbox/  Daily/  People/  Projects/  Meetings/  Decisions/  Runbooks/"
+echo "  Tasks/  Prompts/  Personal/  Personal/Recipes/  Private/"
 echo ""
 echo "✓ Created templates"
 echo "  daily.md  meeting.md  person.md  decision.md  project.md"
+echo "  runbook.md  recipe.md  prompt.md"
 echo ""
 echo "✓ Created task files"
 echo "  Tasks/open.md  Tasks/done.md"
